@@ -18,7 +18,7 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-itemsWithTag(menu, tag) - it return the name of the item with that tag(Ex."sweet").
+itemsWithTag(menu, tag) - it return the name of the item with matching tag(Ex."sweet").
 Use filter to keep only items with the matching tag and use map to get their name as new array.
 
 ## What I learned today
