@@ -85,7 +85,14 @@ app.get("/api/orders", (req, res) => {
 
 // Task 8 (Part D, solo) — DELETE /api/orders/1 → 204, no body · unknown id → 404 { error: "..." }
 // TODO Task 8
-
+app.delete("/api/orders/:id", (req, res) => {
+  const before = orders.length;
+  orders = orders.filter((order) => order.id !== Number(req.params.id));
+  if (orders.length === before) {
+    return res.status(404).json({ error: "Order not found" });
+  }
+  return res.status(204).send();
+});
 
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
 //   Hint: app.use("/api", (req, res) => { … })   req.method   req.originalUrl
