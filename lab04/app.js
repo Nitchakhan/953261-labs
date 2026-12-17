@@ -64,21 +64,32 @@ app.get("/api/menu/:id", (req, res) => {
 //   Start with:  const { itemId, qty } = req.body ?? {};
 // TODO Task 5b
 app.post("/api/orders", (req, res) => {
-  const { itemId, qty} = req.body;
-  if (!itemId || !Number.isInteger(qty) || qty < 1) {
-    return res.status(400).json({error: "Unknown itemId / qty not a whole number / qty < 1"});
+  const { itemId, qty} = req.body ?? {};
+  const item = menu.find((entry) => entry.id === itemId);
+  if (!item) {
+    return res.status(400).json({error: "Unknown itemId"});
   }
-  const order = { id: itemId, qty: qty };
+  if (!Number.isInteger(qty) || qty < 1) {
+    return res.status(400).json({error: "qty is not a whole number / qty < 1"});
+  }
+  const order = { id: orders.length + 1, itemId: item.id, name: item.name, qty: qty, total: item.price * qty };
   orders.push(order);
   res.status(201).json(order);
 });
 
 // Task 6 — GET /api/orders → all orders (an empty array at the start)
 // TODO Task 6
+app.get("/api/orders", (req, res) => {
+  res.json(orders);
+});
 
 // Task 8 (Part D, solo) — DELETE /api/orders/1 → 204, no body · unknown id → 404 { error: "..." }
 // TODO Task 8
 
+
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
 //   Hint: app.use("/api", (req, res) => { … })   req.method   req.originalUrl
 // TODO Task 7
+app.use("/api", (req, res) => {
+  res.status(404).json({ error:  `No route ${req.method} ${req.originalUrl}` });
+});
