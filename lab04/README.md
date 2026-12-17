@@ -31,7 +31,10 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 ## What I learned today
 
 _Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
+400 error mean the data you sent to server is invalid but 404 error mean the page, route or item you request doesn't exist.
+Your orders gone after a restart because they're stored temporarily. When the server restart, it reset to empty list.
 
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+Yes, I use AI to explain the error message in some task.
