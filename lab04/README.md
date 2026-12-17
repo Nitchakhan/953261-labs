@@ -26,8 +26,6 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 
 ## Screenshot
 
-_Order two items on your page and take a screenshot: save it as `screenshot.png` in lab04 and it shows here._
-
 ![My Kad Café order page](screenshot.png)
 
 ## What I learned today
