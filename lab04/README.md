@@ -22,7 +22,13 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Request | Answer |
 |---|---|
 | `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/menu` | 200, all 9 menu items |
+| `GET /api/menu?category=drink` | 200, filtered menu items with category drink |
+| `GET /api/menu/F01` | 200, matching menu item |
+| `POST /api/orders ({ "itemId": "D01", "qty": 2 })` | 201, { "id": 1, "itemId": "D01", "name": "Thai Iced Tea", "qty": 2, "total": 90} |
+| `GET /api/orders` | 200, all orders |
+| `DELETE /api/orders/1` | 204, empty body |
+| `any other /api/...` | 404 { error: "No route GET /api/pizza" } |
 
 ## Screenshot
 
